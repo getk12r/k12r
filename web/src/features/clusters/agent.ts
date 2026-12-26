@@ -5,10 +5,12 @@ export function shellQuote(v: string): string {
 }
 
 // agentCommands installs the agent chart in the cluster kubectl points at.
-// Running it again upgrades the release. The chart is published on Docker Hub.
+// Running it again upgrades the release. The chart is published on Docker Hub;
+// it is pinned to the manager's version, or left to Helm's latest for a local build.
 export function agentCommands(a: AgentInstall): string {
+  const version = a.version && a.version !== 'dev' ? ` --version ${shellQuote(a.version)}` : ''
   return [
-    'helm upgrade --install k12r-agent oci://registry-1.docker.io/lbernardo12/k12r-agent --version 0.1.0 \\',
+    `helm upgrade --install k12r-agent oci://registry-1.docker.io/lbernardo12/k12r-agent${version} \\`,
     '  --namespace k12r-system --create-namespace \\',
     `  --set cluster=${shellQuote(a.cluster)} \\`,
     `  --set managerAddress=${shellQuote(a.tunnelAddress)} \\`,

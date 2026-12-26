@@ -59,6 +59,9 @@ type AgentInstall struct {
 	Token         string `json:"token"`
 	TunnelAddress string `json:"tunnelAddress"`
 	CACert        string `json:"caCert"`
+	// Version is the manager's release; the agent chart of the same version
+	// matches it. "dev" for a local build.
+	Version string `json:"version,omitempty"`
 }
 
 // ClusterAccess is one user's grant on a cluster.

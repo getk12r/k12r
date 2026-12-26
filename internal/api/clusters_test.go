@@ -13,6 +13,7 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 
 	v1alpha1 "github.com/lbernardo/k12r/api/v1alpha1"
+	"github.com/lbernardo/k12r/internal/api"
 	"github.com/lbernardo/k12r/internal/apitypes"
 	"github.com/lbernardo/k12r/internal/audit"
 )
@@ -57,7 +58,7 @@ func TestClusterCRUD(t *testing.T) {
 }
 
 func TestAgentInstall(t *testing.T) {
-	e := newEnv(t)
+	e := newEnv(t, func(c *api.Config) { c.Version = "0.5.1" })
 	get := func(user, cluster string) *httptest.ResponseRecorder {
 		return e.do(asCert(httptest.NewRequest("GET", "/api/v1/clusters/"+cluster+"/agent", nil), user))
 	}
@@ -79,7 +80,7 @@ func TestAgentInstall(t *testing.T) {
 		t.Fatal(err)
 	}
 	rec := get("root", "dev")
-	want := apitypes.AgentInstall{Cluster: "dev", Token: "s3cret", TunnelAddress: "k12r.example.com:7443", CACert: string(e.ca.CertPEM)}
+	want := apitypes.AgentInstall{Cluster: "dev", Token: "s3cret", TunnelAddress: "k12r.example.com:7443", CACert: string(e.ca.CertPEM), Version: "0.5.1"}
 	if diff := cmp.Diff(want, decode[apitypes.AgentInstall](t, rec)); diff != "" {
 		t.Fatalf("install (-want +got):\n%s", diff)
 	}

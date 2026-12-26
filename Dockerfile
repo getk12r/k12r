@@ -15,6 +15,8 @@ RUN yarn build
 FROM --platform=$BUILDPLATFORM golang:1.26 AS builder
 ARG TARGETOS
 ARG TARGETARCH
+# The release version, reported by the manager and shown in the console's agent install command.
+ARG VERSION=dev
 
 WORKDIR /workspace
 # Copy the Go Modules manifests
@@ -38,7 +40,7 @@ COPY --from=web /web/dist ./web/dist
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} \
-    go build -o /out/ ./cmd/k12r-manager ./cmd/k12r-agent
+    go build -ldflags "-X main.version=${VERSION}" -o /out/ ./cmd/k12r-manager ./cmd/k12r-agent
 
 # Use distroless as minimal base image to package the manager and agent binaries (the k12r CLI is installed separately)
 # Refer to https://github.com/GoogleContainerTools/distroless for more details

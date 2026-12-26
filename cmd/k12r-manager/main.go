@@ -202,6 +202,7 @@ func runManager(o managerOptions) error {
 		o.webauthnOrigins = devConsoleOrigins
 	}
 	appOpts := app.Options{
+		Version:               version,
 		Namespace:             o.namespace,
 		TunnelAddr:            o.tunnelAddr,
 		TunnelHostnames:       o.tunnelHostnames,

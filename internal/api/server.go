@@ -51,7 +51,10 @@ type Config struct {
 	Namespace string
 	// TunnelAddress is where agents reach the tunnel (host:port), shown in install info.
 	TunnelAddress string
-	Audit         audit.Recorder
+	// Version is the manager's release version ("dev" for local builds), so the
+	// install command can pin the chart that matches it.
+	Version string
+	Audit   audit.Recorder
 	// AuditLog answers audit queries; nil makes them return 503.
 	AuditLog audit.Querier
 	// Settings holds the values GET /api/v1/settings reports that the API

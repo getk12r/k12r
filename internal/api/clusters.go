@@ -69,7 +69,7 @@ func (s *Server) handleAgentInstall(w http.ResponseWriter, r *http.Request, id *
 	})
 	writeJSON(w, http.StatusOK, apitypes.AgentInstall{
 		Cluster: c.Name, Token: string(token.Data["token"]),
-		TunnelAddress: s.cfg.TunnelAddress, CACert: string(s.cfg.CA.CertPEM),
+		TunnelAddress: s.cfg.TunnelAddress, CACert: string(s.cfg.CA.CertPEM), Version: s.cfg.Version,
 	})
 }
 

@@ -142,6 +142,8 @@ export interface AgentInstall {
   token: string
   tunnelAddress: string
   caCert: string
+  /** The manager's release ("dev" for a local build); the agent chart of the same version matches it. */
+  version?: string
 }
 
 export interface Session {

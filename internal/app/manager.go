@@ -32,6 +32,8 @@ import (
 // Options configures the manager's components.
 type Options struct {
 	Namespace string
+	// Version is the manager's release version, shown in the agent install command.
+	Version string
 
 	TunnelAddr      string
 	TunnelListener  net.Listener // optional, overrides TunnelAddr
@@ -234,6 +236,7 @@ func Setup(ctx context.Context, mgr manager.Manager, setupClient client.Client, 
 		Notifier:        notifier,
 		Namespace:       o.Namespace,
 		TunnelAddress:   tunnelExternalAddress(o),
+		Version:         o.Version,
 		RequireAdminMFA: o.RequireAdminMFA,
 		WebAuthnOrigins: o.WebAuthnOrigins,
 		AuditLog:        audit.PGQuerier{Pool: db.Pool},
