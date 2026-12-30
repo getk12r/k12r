@@ -17,7 +17,7 @@
 Teste rápido, com o PostgreSQL embutido (instância única, sem replicação nem backup):
 
 ```bash
-helm upgrade --install k12r oci://registry-1.docker.io/k12r/k12r-manager --version 0.5.2 \
+helm upgrade --install k12r oci://registry-1.docker.io/k12r/k12r-manager --version 1.0.0-rc.1 \
   --namespace k12r-system --create-namespace \
   --set externalUrl=https://k12r.example.com \
   --set postgresql.enabled=true
@@ -28,7 +28,7 @@ Produção, com um Secret contendo o DSN na chave `url`:
 ```bash
 kubectl -n k12r-system create secret generic k12r-database \
   --from-literal=url='postgres://k12r:senha@db.example.com:5432/k12r?sslmode=require'
-helm upgrade --install k12r oci://registry-1.docker.io/k12r/k12r-manager --version 0.5.2 \
+helm upgrade --install k12r oci://registry-1.docker.io/k12r/k12r-manager --version 1.0.0-rc.1 \
   --namespace k12r-system --create-namespace \
   --set externalUrl=https://k12r.example.com \
   --set database.existingSecret=k12r-database
@@ -84,7 +84,7 @@ está em `<externalUrl>/ca.crt`. A aba Agent do cluster, no console, mostra o co
 destino, com o `kubectl` apontando para ele:
 
 ```bash
-helm upgrade --install k12r-agent oci://registry-1.docker.io/k12r/k12r-agent --version 0.5.2 \
+helm upgrade --install k12r-agent oci://registry-1.docker.io/k12r/k12r-agent --version 1.0.0-rc.1 \
   --namespace k12r-system --create-namespace \
   --set cluster=prod-us \
   --set managerAddress=<tunnelExternalAddress> \
@@ -104,7 +104,7 @@ cluster hub. Como o agente fala com o manager por dentro do cluster, ele usa o D
 certificado do túnel seja válido para esse nome:
 
 ```bash
-helm upgrade --install k12r oci://registry-1.docker.io/k12r/k12r-manager --version 0.5.2 \
+helm upgrade --install k12r oci://registry-1.docker.io/k12r/k12r-manager --version 1.0.0-rc.1 \
   --namespace k12r-system --create-namespace \
   --set externalUrl=https://k12r.example.com \
   --set postgresql.enabled=true \
@@ -122,7 +122,7 @@ EOF
 TOKEN=$(kubectl -n k12r-system get secret hub-agent-token -o jsonpath='{.data.token}' | base64 -d)
 curl -sk https://k12r.example.com/ca.crt -o k12r-ca.crt   # use --cacert se o certificado for confiável
 
-helm upgrade --install k12r-agent oci://registry-1.docker.io/k12r/k12r-agent --version 0.5.2 \
+helm upgrade --install k12r-agent oci://registry-1.docker.io/k12r/k12r-agent --version 1.0.0-rc.1 \
   --namespace k12r-system \
   --set cluster=hub \
   --set managerAddress=k12r.k12r-system.svc:7443 \
