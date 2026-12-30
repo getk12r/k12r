@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lbernardo/k12r/internal/auth"
+	"github.com/getk12r/k12r/internal/auth"
 )
 
 func TestLimiter(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/lbernardo/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/apitypes"
 )
 
 // Defaults and bounds.

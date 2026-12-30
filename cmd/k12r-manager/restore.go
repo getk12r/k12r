@@ -17,9 +17,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	k12rv1alpha1 "github.com/lbernardo/k12r/api/v1alpha1"
-	"github.com/lbernardo/k12r/internal/backup"
-	"github.com/lbernardo/k12r/internal/store"
+	k12rv1alpha1 "github.com/getk12r/k12r/api/v1alpha1"
+	"github.com/getk12r/k12r/internal/backup"
+	"github.com/getk12r/k12r/internal/store"
 )
 
 func addS3Flags(f *pflag.FlagSet, c *backup.S3Config, prefix string) {

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lbernardo/k12r/internal/auth"
+	"github.com/getk12r/k12r/internal/auth"
 )
 
 func TestCheckPassword(t *testing.T) {

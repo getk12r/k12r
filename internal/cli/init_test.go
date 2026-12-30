@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lbernardo/k12r/internal/cli"
+	"github.com/getk12r/k12r/internal/cli"
 )
 
 func readCA(t *testing.T, m *fakeManager) []byte {

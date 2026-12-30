@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lbernardo/k12r/internal/api"
-	"github.com/lbernardo/k12r/internal/apitypes"
-	"github.com/lbernardo/k12r/internal/audit"
-	"github.com/lbernardo/k12r/internal/backup"
+	"github.com/getk12r/k12r/internal/api"
+	"github.com/getk12r/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/audit"
+	"github.com/getk12r/k12r/internal/backup"
 )
 
 type fakeBackup struct {

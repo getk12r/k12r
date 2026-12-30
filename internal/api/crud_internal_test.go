@@ -11,7 +11,7 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/util/validation/field"
 
-	"github.com/lbernardo/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/apitypes"
 )
 
 func TestKubeErrorMapping(t *testing.T) {

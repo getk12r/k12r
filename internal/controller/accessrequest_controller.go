@@ -12,8 +12,8 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	v1alpha1 "github.com/lbernardo/k12r/api/v1alpha1"
-	"github.com/lbernardo/k12r/internal/notify"
+	v1alpha1 "github.com/getk12r/k12r/api/v1alpha1"
+	"github.com/getk12r/k12r/internal/notify"
 )
 
 // RequestNotifier is told about the lifecycle transitions the controller makes.

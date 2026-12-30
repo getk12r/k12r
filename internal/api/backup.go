@@ -5,10 +5,10 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/lbernardo/k12r/internal/apitypes"
-	"github.com/lbernardo/k12r/internal/audit"
-	"github.com/lbernardo/k12r/internal/auth"
-	"github.com/lbernardo/k12r/internal/backup"
+	"github.com/getk12r/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/audit"
+	"github.com/getk12r/k12r/internal/auth"
+	"github.com/getk12r/k12r/internal/backup"
 )
 
 // BackupService is what the backup endpoints need; *backup.Service implements it.

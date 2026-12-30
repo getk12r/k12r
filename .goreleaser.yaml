@@ -58,11 +58,11 @@ brews:
   - name: k12r
     ids: [k12r]
     repository:
-      owner: lbernardo
+      owner: getk12r
       name: homebrew-k12r
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     skip_upload: '{{ if index .Env "HOMEBREW_TAP_GITHUB_TOKEN" }}false{{ else }}true{{ end }}'
-    homepage: https://github.com/lbernardo/k12r
+    homepage: https://github.com/getk12r/k12r
     description: Command-line client for k12r, a Kubernetes access management platform
     commit_author:
       name: k12r-releaser

@@ -7,8 +7,8 @@
 - Um nome DNS e TLS para o console (`externalUrl`, obrigatoriamente `https`).
 - Alcance de rede dos clusters de destino até o túnel do manager (porta 7443 por padrão). Os agentes
   sempre discam para o manager; o manager nunca precisa alcançar os destinos.
-- A imagem e os charts estão no Docker Hub: imagem `lbernardo12/k12r` e charts
-  `oci://registry-1.docker.io/lbernardo12/k12r-manager` e `.../k12r-agent` (o agente usa a mesma imagem).
+- A imagem e os charts estão no Docker Hub: imagem `k12r/k12r` e charts
+  `oci://registry-1.docker.io/k12r/k12r-manager` e `.../k12r-agent` (o agente usa a mesma imagem).
   Para usar uma versão construída por você, rode `docker build -t k12r:<tag> .`, use os charts de um checkout
   (`./deploy/helm/k12r-manager` e `./deploy/helm/k12r-agent`) e ajuste `image.repository`, `image.tag` e `image.pullPolicy`.
 
@@ -17,7 +17,7 @@
 Teste rápido, com o PostgreSQL embutido (instância única, sem replicação nem backup):
 
 ```bash
-helm upgrade --install k12r oci://registry-1.docker.io/lbernardo12/k12r-manager --version 0.5.2 \
+helm upgrade --install k12r oci://registry-1.docker.io/k12r/k12r-manager --version 0.5.2 \
   --namespace k12r-system --create-namespace \
   --set externalUrl=https://k12r.example.com \
   --set postgresql.enabled=true
@@ -28,7 +28,7 @@ Produção, com um Secret contendo o DSN na chave `url`:
 ```bash
 kubectl -n k12r-system create secret generic k12r-database \
   --from-literal=url='postgres://k12r:senha@db.example.com:5432/k12r?sslmode=require'
-helm upgrade --install k12r oci://registry-1.docker.io/lbernardo12/k12r-manager --version 0.5.2 \
+helm upgrade --install k12r oci://registry-1.docker.io/k12r/k12r-manager --version 0.5.2 \
   --namespace k12r-system --create-namespace \
   --set externalUrl=https://k12r.example.com \
   --set database.existingSecret=k12r-database
@@ -84,7 +84,7 @@ está em `<externalUrl>/ca.crt`. A aba Agent do cluster, no console, mostra o co
 destino, com o `kubectl` apontando para ele:
 
 ```bash
-helm upgrade --install k12r-agent oci://registry-1.docker.io/lbernardo12/k12r-agent --version 0.5.2 \
+helm upgrade --install k12r-agent oci://registry-1.docker.io/k12r/k12r-agent --version 0.5.2 \
   --namespace k12r-system --create-namespace \
   --set cluster=prod-us \
   --set managerAddress=<tunnelExternalAddress> \
@@ -104,7 +104,7 @@ cluster hub. Como o agente fala com o manager por dentro do cluster, ele usa o D
 certificado do túnel seja válido para esse nome:
 
 ```bash
-helm upgrade --install k12r oci://registry-1.docker.io/lbernardo12/k12r-manager --version 0.5.2 \
+helm upgrade --install k12r oci://registry-1.docker.io/k12r/k12r-manager --version 0.5.2 \
   --namespace k12r-system --create-namespace \
   --set externalUrl=https://k12r.example.com \
   --set postgresql.enabled=true \
@@ -122,7 +122,7 @@ EOF
 TOKEN=$(kubectl -n k12r-system get secret hub-agent-token -o jsonpath='{.data.token}' | base64 -d)
 curl -sk https://k12r.example.com/ca.crt -o k12r-ca.crt   # use --cacert se o certificado for confiável
 
-helm upgrade --install k12r-agent oci://registry-1.docker.io/lbernardo12/k12r-agent --version 0.5.2 \
+helm upgrade --install k12r-agent oci://registry-1.docker.io/k12r/k12r-agent --version 0.5.2 \
   --namespace k12r-system \
   --set cluster=hub \
   --set managerAddress=k12r.k12r-system.svc:7443 \
@@ -142,7 +142,7 @@ Ressalvas:
 Ainda não há releases publicados. Instale a partir do código-fonte:
 
 ```bash
-go install github.com/lbernardo/k12r/cmd/k12r@latest   # ou, num checkout: go build -o k12r ./cmd/k12r
+go install github.com/getk12r/k12r/cmd/k12r@latest   # ou, num checkout: go build -o k12r ./cmd/k12r
 ```
 
 Uso:
@@ -165,7 +165,7 @@ O estado da CLI (certificado, CA, chave) fica em `~/.k12r`, ou no diretório de 
 
 ```bash
 kubectl -n k12r-system create secret generic k12r-oidc --from-literal=client-secret=<segredo>
-helm upgrade k12r oci://registry-1.docker.io/lbernardo12/k12r-manager --version <versão> --namespace k12r-system --reuse-values \
+helm upgrade k12r oci://registry-1.docker.io/k12r/k12r-manager --version <versão> --namespace k12r-system --reuse-values \
   --set oidc.issuerUrl=https://idp.example.com \
   --set oidc.clientId=k12r \
   --set oidc.clientSecretExistingSecret=k12r-oidc \
@@ -181,8 +181,8 @@ são associados a `Group.spec.oidcGroups`; as permissões chegam aos grupos por 
 O Helm não atualiza o diretório `crds/`. Aplique os CRDs antes de cada atualização do manager:
 
 ```bash
-helm show crds oci://registry-1.docker.io/lbernardo12/k12r-manager --version <versão> | kubectl apply -f -
-helm upgrade k12r oci://registry-1.docker.io/lbernardo12/k12r-manager --version <versão> --namespace k12r-system --reuse-values
+helm show crds oci://registry-1.docker.io/k12r/k12r-manager --version <versão> | kubectl apply -f -
+helm upgrade k12r oci://registry-1.docker.io/k12r/k12r-manager --version <versão> --namespace k12r-system --reuse-values
 ```
 
-Atualize os agentes com `helm upgrade k12r-agent oci://registry-1.docker.io/lbernardo12/k12r-agent --version <versão> --namespace k12r-system --reuse-values`.
+Atualize os agentes com `helm upgrade k12r-agent oci://registry-1.docker.io/k12r/k12r-agent --version <versão> --namespace k12r-system --reuse-values`.

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lbernardo/k12r/internal/audit"
+	"github.com/getk12r/k12r/internal/audit"
 )
 
 func TestPGQuerierFiltersAndPages(t *testing.T) {

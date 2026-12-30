@@ -18,9 +18,9 @@ import (
 	"golang.org/x/oauth2"
 	"k8s.io/client-go/tools/clientcmd"
 
-	"github.com/lbernardo/k12r/internal/apitypes"
-	"github.com/lbernardo/k12r/internal/cli"
-	"github.com/lbernardo/k12r/internal/pki"
+	"github.com/getk12r/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/cli"
+	"github.com/getk12r/k12r/internal/pki"
 )
 
 // fakeManager implements the manager endpoints the CLI uses, for a user

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/lbernardo/k12r/internal/apitypes"
-	"github.com/lbernardo/k12r/internal/audit"
-	"github.com/lbernardo/k12r/internal/auth"
+	"github.com/getk12r/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/audit"
+	"github.com/getk12r/k12r/internal/auth"
 )
 
 type identityHandler func(http.ResponseWriter, *http.Request, *auth.Identity)

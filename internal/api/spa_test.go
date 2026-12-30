@@ -7,8 +7,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/lbernardo/k12r/internal/api"
-	"github.com/lbernardo/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/api"
+	"github.com/getk12r/k12r/internal/apitypes"
 )
 
 func consoleEnv(t *testing.T, ui fstest.MapFS) *env {

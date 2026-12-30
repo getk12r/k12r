@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lbernardo/k12r/internal/auth"
-	"github.com/lbernardo/k12r/internal/auth/oidctest"
-	"github.com/lbernardo/k12r/internal/settings"
+	"github.com/getk12r/k12r/internal/auth"
+	"github.com/getk12r/k12r/internal/auth/oidctest"
+	"github.com/getk12r/k12r/internal/settings"
 )
 
 func newStore(t *testing.T, backend settings.Backend) *settings.Store {

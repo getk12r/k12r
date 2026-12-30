@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/lbernardo/k12r/internal/store"
+	"github.com/getk12r/k12r/internal/store"
 )
 
 func TestJanitorRunsEveryJobEvenWhenOneFails(t *testing.T) {

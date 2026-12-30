@@ -5,7 +5,7 @@ package rbac
 import (
 	"time"
 
-	v1alpha1 "github.com/lbernardo/k12r/api/v1alpha1"
+	v1alpha1 "github.com/getk12r/k12r/api/v1alpha1"
 )
 
 const (

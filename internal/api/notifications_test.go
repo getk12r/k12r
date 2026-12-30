@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	v1alpha1 "github.com/lbernardo/k12r/api/v1alpha1"
-	"github.com/lbernardo/k12r/internal/api"
-	"github.com/lbernardo/k12r/internal/apitypes"
-	"github.com/lbernardo/k12r/internal/audit"
-	"github.com/lbernardo/k12r/internal/notify"
+	v1alpha1 "github.com/getk12r/k12r/api/v1alpha1"
+	"github.com/getk12r/k12r/internal/api"
+	"github.com/getk12r/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/audit"
+	"github.com/getk12r/k12r/internal/notify"
 )
 
 // newNotifyEnv is a request env whose notifier runs and may reach loopback.

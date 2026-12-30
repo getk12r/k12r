@@ -9,8 +9,8 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/lbernardo/k12r/internal/agentapi"
-	"github.com/lbernardo/k12r/internal/rbac"
+	"github.com/getk12r/k12r/internal/agentapi"
+	"github.com/getk12r/k12r/internal/rbac"
 )
 
 // Applier makes the cluster's managed RBAC objects match a DesiredState.

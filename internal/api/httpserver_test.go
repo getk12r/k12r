@@ -11,8 +11,8 @@ import (
 
 	"github.com/go-logr/logr"
 
-	"github.com/lbernardo/k12r/internal/api"
-	"github.com/lbernardo/k12r/internal/pki"
+	"github.com/getk12r/k12r/internal/api"
+	"github.com/getk12r/k12r/internal/pki"
 )
 
 func TestHTTPServerServesTLSAndStops(t *testing.T) {

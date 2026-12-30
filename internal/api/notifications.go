@@ -7,10 +7,10 @@ import (
 	"net/url"
 	"slices"
 
-	"github.com/lbernardo/k12r/internal/apitypes"
-	"github.com/lbernardo/k12r/internal/audit"
-	"github.com/lbernardo/k12r/internal/auth"
-	"github.com/lbernardo/k12r/internal/notify"
+	"github.com/getk12r/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/audit"
+	"github.com/getk12r/k12r/internal/auth"
+	"github.com/getk12r/k12r/internal/notify"
 )
 
 func (s *Server) notifyRoutes() {

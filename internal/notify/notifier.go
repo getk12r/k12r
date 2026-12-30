@@ -14,8 +14,8 @@ import (
 
 	"github.com/go-logr/logr"
 
-	v1alpha1 "github.com/lbernardo/k12r/api/v1alpha1"
-	"github.com/lbernardo/k12r/internal/audit"
+	v1alpha1 "github.com/getk12r/k12r/api/v1alpha1"
+	"github.com/getk12r/k12r/internal/audit"
 )
 
 // Options configures a Notifier; zero values take the defaults.

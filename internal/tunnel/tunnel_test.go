@@ -14,8 +14,8 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"github.com/lbernardo/k12r/internal/pki"
-	"github.com/lbernardo/k12r/internal/tunnel"
+	"github.com/getk12r/k12r/internal/pki"
+	"github.com/getk12r/k12r/internal/tunnel"
 )
 
 type staticAuth map[string]string

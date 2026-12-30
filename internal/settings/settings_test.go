@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lbernardo/k12r/internal/settings"
-	"github.com/lbernardo/k12r/internal/store/storetest"
+	"github.com/getk12r/k12r/internal/settings"
+	"github.com/getk12r/k12r/internal/store/storetest"
 )
 
 type doc struct {

@@ -10,7 +10,7 @@ export function shellQuote(v: string): string {
 export function agentCommands(a: AgentInstall): string {
   const version = a.version && a.version !== 'dev' ? ` --version ${shellQuote(a.version)}` : ''
   return [
-    `helm upgrade --install k12r-agent oci://registry-1.docker.io/lbernardo12/k12r-agent${version} \\`,
+    `helm upgrade --install k12r-agent oci://registry-1.docker.io/k12r/k12r-agent${version} \\`,
     '  --namespace k12r-system --create-namespace \\',
     `  --set cluster=${shellQuote(a.cluster)} \\`,
     `  --set managerAddress=${shellQuote(a.tunnelAddress)} \\`,

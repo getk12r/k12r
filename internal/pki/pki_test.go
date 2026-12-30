@@ -12,7 +12,7 @@ import (
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	"github.com/lbernardo/k12r/internal/pki"
+	"github.com/getk12r/k12r/internal/pki"
 )
 
 var now = time.Date(2026, 12, 8, 12, 0, 0, 0, time.UTC)

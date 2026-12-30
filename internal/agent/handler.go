@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/lbernardo/k12r/internal/agentapi"
+	"github.com/getk12r/k12r/internal/agentapi"
 )
 
 const maxBodyBytes = 16 << 20

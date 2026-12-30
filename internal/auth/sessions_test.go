@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lbernardo/k12r/internal/auth"
-	"github.com/lbernardo/k12r/internal/auth/authtest"
+	"github.com/getk12r/k12r/internal/auth"
+	"github.com/getk12r/k12r/internal/auth/authtest"
 )
 
 func TestPGSessions(t *testing.T) {

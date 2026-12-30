@@ -12,10 +12,10 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 
-	v1alpha1 "github.com/lbernardo/k12r/api/v1alpha1"
-	"github.com/lbernardo/k12r/internal/api"
-	"github.com/lbernardo/k12r/internal/apitypes"
-	"github.com/lbernardo/k12r/internal/audit"
+	v1alpha1 "github.com/getk12r/k12r/api/v1alpha1"
+	"github.com/getk12r/k12r/internal/api"
+	"github.com/getk12r/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/audit"
 )
 
 func TestClusterList(t *testing.T) {

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lbernardo/k12r/internal/backup"
-	"github.com/lbernardo/k12r/internal/store/storetest"
+	"github.com/getk12r/k12r/internal/backup"
+	"github.com/getk12r/k12r/internal/store/storetest"
 )
 
 func TestDatabaseRoundTrip(t *testing.T) {

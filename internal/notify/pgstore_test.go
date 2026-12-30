@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lbernardo/k12r/internal/store/storetest"
+	"github.com/getk12r/k12r/internal/store/storetest"
 )
 
 func TestPGStoreRoundTrip(t *testing.T) {

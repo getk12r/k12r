@@ -15,10 +15,10 @@ import (
 
 	corev1 "k8s.io/api/core/v1"
 
-	v1alpha1 "github.com/lbernardo/k12r/api/v1alpha1"
-	"github.com/lbernardo/k12r/internal/auth"
-	"github.com/lbernardo/k12r/internal/controller"
-	"github.com/lbernardo/k12r/internal/pki"
+	v1alpha1 "github.com/getk12r/k12r/api/v1alpha1"
+	"github.com/getk12r/k12r/internal/auth"
+	"github.com/getk12r/k12r/internal/controller"
+	"github.com/getk12r/k12r/internal/pki"
 )
 
 // crdKinds are exported and restored in this order: referenced kinds first.

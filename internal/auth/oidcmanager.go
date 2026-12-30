@@ -14,7 +14,7 @@ import (
 
 	"github.com/coreos/go-oidc/v3/oidc"
 
-	"github.com/lbernardo/k12r/internal/settings"
+	"github.com/getk12r/k12r/internal/settings"
 )
 
 // OIDCSettingsKey is the settings key of the console-managed OIDC config.

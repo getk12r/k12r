@@ -3,8 +3,8 @@ package api
 import (
 	"net/http"
 
-	"github.com/lbernardo/k12r/internal/apitypes"
-	"github.com/lbernardo/k12r/internal/auth"
+	"github.com/getk12r/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/auth"
 )
 
 func (s *Server) settingsView(r *http.Request) apitypes.Settings {

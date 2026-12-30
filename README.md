@@ -30,8 +30,8 @@ Charts: [`k12r-manager`](deploy/helm/k12r-manager) and [`k12r-agent`](deploy/hel
 ## Installing with Helm
 
 Two charts live in `deploy/helm/`: `k12r-manager` (the manager cluster) and `k12r-agent` (one per target cluster).
-The image and the charts are on Docker Hub: image `lbernardo12/k12r`, charts
-`oci://registry-1.docker.io/lbernardo12/k12r-manager` and `.../k12r-agent` (the agent uses the same image).
+The image and the charts are on Docker Hub: image `k12r/k12r`, charts
+`oci://registry-1.docker.io/k12r/k12r-manager` and `.../k12r-agent` (the agent uses the same image).
 To run your own build, use `./deploy/helm/k12r-manager` (or `k12r-agent`) instead of the chart reference and
 set `image.repository` and `image.tag`.
 
@@ -40,7 +40,7 @@ set `image.repository` and `image.tag`.
 Quick trial, with the bundled PostgreSQL (a single instance, no replication or backups):
 
 ```bash
-helm upgrade --install k12r oci://registry-1.docker.io/lbernardo12/k12r-manager --version 0.5.2 \
+helm upgrade --install k12r oci://registry-1.docker.io/k12r/k12r-manager --version 0.5.2 \
   --namespace k12r-system --create-namespace \
   --set externalUrl=https://k12r.example.com \
   --set postgresql.enabled=true
@@ -51,7 +51,7 @@ Production: use a managed database and an existing Secret with the DSN under the
 ```bash
 kubectl -n k12r-system create secret generic k12r-database \
   --from-literal=url='postgres://k12r:password@db.example.com:5432/k12r?sslmode=require'
-helm upgrade --install k12r oci://registry-1.docker.io/lbernardo12/k12r-manager --version 0.5.2 \
+helm upgrade --install k12r oci://registry-1.docker.io/k12r/k12r-manager --version 0.5.2 \
   --namespace k12r-system --create-namespace \
   --set externalUrl=https://k12r.example.com \
   --set database.existingSecret=k12r-database
@@ -74,7 +74,7 @@ In each target cluster, with kubectl pointing at it, save the k12r CA as `k12r-c
 in the console) and run:
 
 ```bash
-helm upgrade --install k12r-agent oci://registry-1.docker.io/lbernardo12/k12r-agent --version 0.5.2 \
+helm upgrade --install k12r-agent oci://registry-1.docker.io/k12r/k12r-agent --version 0.5.2 \
   --namespace k12r-system --create-namespace \
   --set cluster=<cluster> \
   --set managerAddress=<tunnelAddress> \
@@ -90,18 +90,18 @@ The console shows this command already filled in. With `existingSecret` the agen
 Helm does not upgrade the `crds/` directory. On every manager upgrade, apply the CRDs first:
 
 ```bash
-helm show crds oci://registry-1.docker.io/lbernardo12/k12r-manager --version <version> | kubectl apply -f -
-helm upgrade k12r oci://registry-1.docker.io/lbernardo12/k12r-manager --version <version> --namespace k12r-system --reuse-values
+helm show crds oci://registry-1.docker.io/k12r/k12r-manager --version <version> | kubectl apply -f -
+helm upgrade k12r oci://registry-1.docker.io/k12r/k12r-manager --version <version> --namespace k12r-system --reuse-values
 ```
 
 ## Installing the CLI
 
 ```bash
-brew install lbernardo/k12r/k12r
+brew install getk12r/k12r/k12r
 ```
 
 Or download the archive for your OS/architecture (`darwin`, `linux`, `windows` × `amd64`, `arm64`) from the
-[latest release](https://github.com/lbernardo/k12r/releases/latest) and verify it against `checksums.txt`
+[latest release](https://github.com/getk12r/k12r/releases/latest) and verify it against `checksums.txt`
 (`sha256sum --ignore-missing -c checksums.txt`). See the documentation site for step-by-step commands.
 
 ## Development

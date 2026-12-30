@@ -8,12 +8,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lbernardo/k12r/internal/api"
-	"github.com/lbernardo/k12r/internal/apitypes"
-	"github.com/lbernardo/k12r/internal/audit"
-	"github.com/lbernardo/k12r/internal/auth"
-	"github.com/lbernardo/k12r/internal/auth/oidctest"
-	"github.com/lbernardo/k12r/internal/settings"
+	"github.com/getk12r/k12r/internal/api"
+	"github.com/getk12r/k12r/internal/apitypes"
+	"github.com/getk12r/k12r/internal/audit"
+	"github.com/getk12r/k12r/internal/auth"
+	"github.com/getk12r/k12r/internal/auth/oidctest"
+	"github.com/getk12r/k12r/internal/settings"
 )
 
 func newSSOEnv(t *testing.T, static *auth.OIDCConfig) (*env, *auth.OIDCManager, *settings.MemoryBackend) {

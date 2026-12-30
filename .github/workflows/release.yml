@@ -2,9 +2,15 @@ name: Release
 
 # Publishes the container image to Docker Hub when a version tag is pushed
 # (for example v0.1.0). The repository needs two secrets:
-#   DOCKERHUB_USERNAME  the Docker Hub user or organization that owns the image
+#   DOCKERHUB_USERNAME  the Docker Hub user (or organization, with an organization
+#                       access token) used to log in; it must be able to push to
+#                       the DOCKERHUB_NAMESPACE organization
 #   DOCKERHUB_TOKEN     an access token with Read & Write scope for that account
-# The image is published as <DOCKERHUB_USERNAME>/k12r.
+# The image is published as k12r/k12r and the charts under oci://.../k12r.
+
+env:
+  # Docker Hub organization that owns the image and the charts.
+  DOCKERHUB_NAMESPACE: k12r
 
 on:
   push:
@@ -52,7 +58,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
         with:
-          images: ${{ secrets.DOCKERHUB_USERNAME }}/k12r
+          images: ${{ env.DOCKERHUB_NAMESPACE }}/k12r
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -79,7 +85,6 @@ jobs:
       contents: read
     env:
       REGISTRY: registry-1.docker.io
-      NAMESPACE: ${{ secrets.DOCKERHUB_USERNAME }}
     steps:
       - name: Clone the code
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -91,8 +96,8 @@ jobs:
       - name: Point the charts at the published image
         run: |
           for chart in k12r-manager k12r-agent; do
-            sed -i "s|^  repository: k12r\$|  repository: ${NAMESPACE}/k12r|" "deploy/helm/$chart/values.yaml"
-            grep -q "^  repository: ${NAMESPACE}/k12r\$" "deploy/helm/$chart/values.yaml"
+            sed -i "s|^  repository: k12r\$|  repository: ${DOCKERHUB_NAMESPACE}/k12r|" "deploy/helm/$chart/values.yaml"
+            grep -q "^  repository: ${DOCKERHUB_NAMESPACE}/k12r\$" "deploy/helm/$chart/values.yaml"
           done
 
       - name: Package the charts
@@ -101,17 +106,18 @@ jobs:
       - name: Log in to Docker Hub
         env:
           HELM_PASSWORD: ${{ secrets.DOCKERHUB_TOKEN }}
-        run: printf '%s' "$HELM_PASSWORD" | helm registry login "$REGISTRY" --username "$NAMESPACE" --password-stdin
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: printf '%s' "$HELM_PASSWORD" | helm registry login "$REGISTRY" --username "$DOCKERHUB_USERNAME" --password-stdin
 
       - name: Push the charts
         run: |
           for pkg in k12r-manager-*.tgz k12r-agent-*.tgz; do
-            helm push "$pkg" "oci://${REGISTRY}/${NAMESPACE}"
+            helm push "$pkg" "oci://${REGISTRY}/${DOCKERHUB_NAMESPACE}"
           done
 
   # Builds the `k12r` CLI for darwin/linux/windows (amd64/arm64), attaches the
   # archives and checksums to the GitHub release and, when the secret below is
-  # set, updates the Homebrew formula in lbernardo/homebrew-k12r:
+  # set, updates the Homebrew formula in getk12r/homebrew-k12r:
   #   HOMEBREW_TAP_GITHUB_TOKEN  a token with write access to the tap repository
   # Without that secret the release still succeeds and only the formula is skipped.
   cli:
